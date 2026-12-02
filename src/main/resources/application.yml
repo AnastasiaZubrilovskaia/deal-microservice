@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  application:
+    name: deal
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/deal}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  jackson:
+    default-property-inclusion: non_null
+
+calculator:
+  url: ${CALCULATOR_URL:http://localhost:8000}
+
+logging:
+  level:
+    com.example.deal: INFO
